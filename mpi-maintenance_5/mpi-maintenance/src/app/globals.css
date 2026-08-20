@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% -10%, rgba(196, 30, 42, 0.10), transparent 40%),
+    radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.03), transparent 35%),
+    #1B1C1E;
+}
+
+::selection {
+  background: #C41E2A;
+  color: #F2F1ED;
+}
+
+/* Panel card — bevel + subtle bezel like an equipment housing */
+.panel {
+  background: linear-gradient(180deg, #303237 0%, #26282B 100%);
+  border: 1px solid #43464C;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.panel-inset {
+  background: #202124;
+  border: 1px solid #3A3D42;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* LED status dot */
+.led {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+  box-shadow: 0 0 6px 1px currentColor;
+}
+.led-green { color: #3FA34D; background: #3FA34D; }
+.led-red { color: #E23B3B; background: #E23B3B; }
+.led-off { color: #55585E; background: #55585E; box-shadow: none; }
+
+/* Hazard divider strip */
+.hazard-strip {
+  height: 6px;
+  background: repeating-linear-gradient(
+    135deg,
+    #E8A33D 0px,
+    #E8A33D 12px,
+    #1B1C1E 12px,
+    #1B1C1E 24px
+  );
+  border-radius: 2px;
+}
+
+/* Rivet / bolt corner decoration */
+.rivet {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #9A9CA3, #43464C 70%);
+  position: absolute;
+}
+
+.label-tag {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: #9A9CA3;
+}
+
+.data-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-primary {
+  background: #C41E2A;
+  color: #F2F1ED;
+  font-weight: 600;
+  border: 1px solid #8F1420;
+  transition: background 0.15s ease;
+}
+.btn-primary:hover {
+  background: #A6141F;
+}
+.btn-primary:active {
+  background: #8F1420;
+}
+
+.btn-secondary {
+  background: #33353A;
+  color: #F2F1ED;
+  border: 1px solid #43464C;
+  transition: background 0.15s ease;
+}
+.btn-secondary:hover {
+  background: #3D3F45;
+}
+
+input, select, textarea {
+  color-scheme: dark;
+}
+
+table.data-table th {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+  color: #9A9CA3;
+}
+
+table.data-table td, table.data-table th {
+  border: 1px solid #3A3D42;
+}

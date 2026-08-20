@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Master data mesin CNC (MC14 - MC39, jumlah bisa berubah dari halaman admin)
+model Machine {
+  id        String   @id @default(cuid())
+  code      String   @unique // contoh: "MC 14"
+  name      String? // nama/keterangan tambahan opsional
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  dailyRecords DailyRecord[]
+  statusLogs   MachineStatusLog[]
+
+  @@index([active])
+}
+
+// Pencatatan harian pemakaian oli slideway & coolant
+model DailyRecord {
+  id            String   @id @default(cuid())
+  machineId     String
+  machine       Machine  @relation(fields: [machineId], references: [id], onDelete: Cascade)
+  date          DateTime
+  slidewayLiter Float    @default(0)
+  coolantLiter  Float    @default(0)
+  notes         String?
+  photoData     String? // base64 data URL foto bukti (opsional)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([machineId, date])
+}
+
+enum MachineStatusValue {
+  NORMAL
+  BERMASALAH
+}
+
+// Log historis status & solusi per mesin (tidak ditimpa, riwayat lengkap)
+model MachineStatusLog {
+  id           String              @id @default(cuid())
+  machineId    String
+  machine      Machine             @relation(fields: [machineId], references: [id], onDelete: Cascade)
+  status       MachineStatusValue
+  problem      String? // deskripsi masalah (jika bermasalah)
+  solution     String? // solusi penanganan (jika bermasalah)
+  reportedDate DateTime
+  photoData    String? // base64 data URL foto bukti (opsional)
+  createdAt    DateTime            @default(now())
+
+  @@index([machineId, createdAt])
+}
+
+// Kategori masalah untuk analisis Pareto / Top 5 Issue
+model IssueCategory {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+
+  occurrences IssueOccurrence[]
+}
+
+model IssueOccurrence {
+  id         String        @id @default(cuid())
+  categoryId String
+  category   IssueCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  date       DateTime
+  count      Int           @default(1)
+  notes      String?
+  createdAt  DateTime      @default(now())
+
+  @@index([categoryId, date])
+}
